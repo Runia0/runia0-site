@@ -270,15 +270,19 @@ def home(lang):
         for i, (a, b) in enumerate(t["process"]))
     stack = sorted({s for p in PROJECTS for s in p["stack"]}, key=str.lower)
     stack_html = "".join(f"<li>{e(s)}</li>" for s in stack)
+    ticker_items = "".join(f"<span>{e(s)}</span>" for s in stack[:22])
+    ticker = (f'<div class="ticker" aria-hidden="true"><div class="ticker-track">'
+              f'{ticker_items}{ticker_items}</div></div>')
     log = "".join(f'<li><time datetime="{d}" class="mono">{d}</time><p>{e(txt[lang])}</p></li>' for d, txt in LOG)
     body = f"""<main id="main">
-<section class="hero">
+<section class="hero" data-hero>
+<canvas class="hero-fx" aria-hidden="true"></canvas>
 <div class="hero-grid" aria-hidden="true"></div>
 <div class="wrap hero-in">
 <div>
-<p class="kicker mono">{e(t['hero_kicker'])}</p>
-<h1>Ideas into things that <span class="hl">work.</span></h1>
-<p class="sub mono">Independent by nature. Built through code.</p>
+<p class="kicker mono rise" style="--i:0">{e(t['hero_kicker'])}</p>
+<h1 class="hero-title"><span class="rise" style="--i:1">{e(t['hero_title_a'])}</span> <span class="rise hl" style="--i:2">{e(t['hero_title_hl'])}</span> <span class="rise" style="--i:3">{e(t['hero_title_b'])}</span></h1>
+<p class="sub mono rise" style="--i:4">{e(t['hero_sub'])}</p>
 <p class="lead">{e(t['hero_lead'])}</p>
 <p class="ctas"><a class="btn btn--primary" href="{rel(me, path(lang, 'projects'))}">{e(t['cta_projects'])}</a>
 <a class="btn" href="{GITHUB}" rel="me">{GH_ICON}{e(t['cta_github'])}</a></p>
@@ -301,6 +305,7 @@ def home(lang):
 <li><b>2</b><span>{e(t['stat_langs'])}</span></li>
 </ul>
 </div>
+{ticker}
 </section>
 
 <section id="work" class="section" aria-labelledby="work-h">

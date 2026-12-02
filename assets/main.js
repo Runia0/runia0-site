@@ -38,3 +38,51 @@
   });
   if (input) input.addEventListener("input", apply);
 })();
+
+// Enhancements. Every one is optional: content is complete without them,
+// and motion is skipped when the visitor prefers reduced motion.
+(function () {
+  var doc = document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var self = document.currentScript;
+
+  // 1. Hero shader (home page only).
+  if (document.querySelector("[data-hero]") && self) {
+    var s = document.createElement("script");
+    s.src = self.src.replace(/main\.js(\?.*)?$/, "hero.js");
+    s.defer = true;
+    document.body.appendChild(s);
+  }
+
+  // 2. Scroll reveal: elements fade and rise once when they enter the viewport.
+  var revealTargets = document.querySelectorAll(
+    ".feat, .focus-item, .step, .card, .log li, .about-card, .film, .section h2, .ai-note, .stats li");
+  if ("IntersectionObserver" in window && !reduce && revealTargets.length) {
+    doc.classList.add("js-reveal");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    revealTargets.forEach(function (el, i) {
+      el.classList.add("reveal");
+      el.style.setProperty("--d", (i % 4) * 90 + "ms");
+      io.observe(el);
+    });
+  }
+
+  // 3. Pointer spotlight on cards (mouse users only).
+  if (!reduce && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".feat article, .focus-item, .card article, .step").forEach(function (el) {
+      el.classList.add("spot");
+      el.addEventListener("pointermove", function (ev) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", (ev.clientX - r.left) + "px");
+        el.style.setProperty("--my", (ev.clientY - r.top) + "px");
+      });
+    });
+  }
+})();
