@@ -54,6 +54,14 @@
     document.body.appendChild(s);
   }
 
+  // 1b. Seasonal effect (season.js decides by date whether to do anything).
+  if (self) {
+    var ss = document.createElement("script");
+    ss.src = self.src.replace(/main\.js(\?.*)?$/, "season.js");
+    ss.defer = true;
+    document.body.appendChild(ss);
+  }
+
   // 2. Scroll reveal: elements fade and rise once when they enter the viewport.
   var revealTargets = document.querySelectorAll(
     ".feat, .focus-item, .step, .card, .log li, .about-card, .film, .section h2, .ai-note, .stats li");

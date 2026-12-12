@@ -309,3 +309,16 @@ p, li, dd { text-wrap: pretty; }
   .ticker { display: none; }
   .hero-fx { display: none; }
 }
+
+/* ---------- new year season (assets/season.js) ---------- */
+.ny-snow { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 40; }
+.ny-pill { display: inline-block; margin: -.25rem 0 1.1rem; padding: .35rem .8rem; border: 1px solid #245a40; border-radius: 999px;
+  background: rgb(57 255 136 / .08); color: var(--accent); font-size: .85rem; letter-spacing: .02em; font-variant-numeric: tabular-nums;
+  animation: rise 1s cubic-bezier(.2, .7, .1, 1) .2s both, nyglow 3s ease-in-out infinite 1.2s; }
+@keyframes nyglow { 50% { box-shadow: 0 0 22px -4px rgb(57 255 136 / .55); } }
+.ny-toggle { position: fixed; right: 1rem; bottom: 1rem; z-index: 41; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  border: 1px solid var(--line); background: rgb(5 8 7 / .75); color: #eafff3; font-size: 1.1rem; cursor: pointer;
+  backdrop-filter: blur(6px); transition: border-color .2s, opacity .2s; }
+.ny-toggle:hover, .ny-toggle:focus-visible { border-color: var(--accent); }
+.ny-toggle.is-off { opacity: .5; text-decoration: line-through; }
+@media (prefers-reduced-motion: reduce) { .ny-pill { animation: none; } }
