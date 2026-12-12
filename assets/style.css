@@ -332,3 +332,4 @@ p, li, dd { text-wrap: pretty; }
 .ny-l[style*="--k:3"] { fill: #8fd4ff; }
 @keyframes nyblink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 .ny-glow { animation: nyblink 2.4s ease-in-out infinite; transform-origin: 50px 18px; }
+@media (prefers-reduced-motion: reduce) { .ny-l, .ny-glow { animation: none; } }

@@ -37,17 +37,6 @@
     tick();
   }
 
-  if (reduce) return;
-
-  // ---- snow toggle ----
-  var KEY = "runia0-snow-off";
-  var off = false;
-  try { off = localStorage.getItem(KEY) === "1"; } catch (e) {}
-  var btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "ny-toggle";
-  document.body.appendChild(btn);
-
   // ---- new year tree (bottom left, sits in the snow pile) ----
   var lights = "";
   var spots = [[50,40],[42,58],[60,62],[34,82],[52,86],[68,80],[28,108],[44,112],[62,110],[76,104],[38,96],[56,72]];
@@ -70,6 +59,17 @@
     '<path d="M50 9 L52.6 15.6 L59.5 15.9 L54.1 20.2 L56 27 L50 23.1 L44 27 L45.9 20.2 L40.5 15.9 L47.4 15.6 Z" fill="#ffd84d"/>' +
     '</svg>';
   document.body.appendChild(tree);
+
+  if (reduce) return;
+
+  // ---- snow toggle ----
+  var KEY = "runia0-snow-off";
+  var off = false;
+  try { off = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "ny-toggle";
+  document.body.appendChild(btn);
 
   // ---- snow canvas ----
   var c = document.createElement("canvas");
@@ -173,7 +173,6 @@
     try { localStorage.setItem(KEY, off ? "1" : "0"); } catch (e) {}
     label();
     if (off) { for (var j = 0; j < heap.length; j++) heap[j] = 0; }
-    tree.classList.toggle("is-off", off);
     off ? stop() : start();
   });
   document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
@@ -181,6 +180,5 @@
 
   resize();
   label();
-  tree.classList.toggle("is-off", off);
   start();
 })();
