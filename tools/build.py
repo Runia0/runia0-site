@@ -47,12 +47,7 @@ GH_ICON = (
     '<svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" '
     'd="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
 )
-LOGO = (
-    '<svg class="logo" aria-hidden="true" viewBox="0 0 64 64" width="32" height="32">'
-    '<rect width="64" height="64" rx="14" fill="#0b1f14"/>'
-    '<path d="M17 46V18h13a8 8 0 010 16H17m12 0l9 12" fill="none" stroke="#e8f2ec" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<circle cx="45" cy="38" r="7" fill="none" stroke="#39ff88" stroke-width="4"/></svg>'
-)
+LOGO = '<img class="logo" src="{src}" alt="" width="32" height="32">'
 ARROW = '<span aria-hidden="true">→</span>'
 
 
@@ -118,7 +113,7 @@ def header(lang, me, key, pid=None):
     )
     return f"""<header class="site-header">
 <div class="wrap bar">
-<a class="brand" href="{home}">{LOGO}<span>Runia0</span></a>
+<a class="brand" href="{home}">{LOGO.format(src=rel(me, 'assets/logo-64.png'))}<span>Runia0</span></a>
 <nav aria-label="{e(t['nav_label'])}"><ul>{nav}</ul></nav>
 <a class="lang" href="{rel(me, path(other, key, pid))}" hreflang="{other}" lang="{other}"><span aria-hidden="true">{t['other_short']}</span><span class="sr">{e(t['other_label'])}</span></a>
 </div>
@@ -490,6 +485,7 @@ def not_found():
 <title>404 — Runia0</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="{BASE_URL}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{BASE_URL}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="{BASE_URL}assets/style.css">
 </head>
 <body>

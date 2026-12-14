@@ -14,7 +14,7 @@ Statik, Türkçe/İngilizce, izleme kodu ve çerez içermeyen site. GitHub Pages
 | `tools/content.py` | **Bütün metinler ve proje envanteri burada** |
 | `tools/build.py` | HTML, sitemap ve robots dosyalarını üretir |
 | `tools/covers.py` | Proje kapaklarını (SVG) üretir |
-| `tools/render_images.py` | Favicon PNG'leri ve OG görselini üretir (Playwright) |
+| `tools/render_images.py` | Logo, favicon ve OG görselini `assets/logo-source.png` dosyasından üretir (Pillow) |
 
 ## Güncelleme
 
